@@ -38,6 +38,30 @@ export function remainingBytes(input: string): number {
   return Math.max(0, MAX_NOTE_BYTES - bytes);
 }
 
+/** True when the note parses and uses the room prefix. Does not broadcast. */
+export function isRoomNote(input: string): boolean {
+  const row = parseRoomNote(input);
+  return row.ok && row.room !== null;
+}
+
+/** True when the note parses and has no room prefix. */
+export function isBareNote(input: string): boolean {
+  const row = parseRoomNote(input);
+  return row.ok && row.room === null;
+}
+
+/** True when a valid note uses every remaining byte (exactly MAX_NOTE_BYTES). */
+export function isAtByteCap(input: string): boolean {
+  const row = note(input);
+  return row.ok && row.bytes === MAX_NOTE_BYTES;
+}
+
+/** UTF-8 bytes of a valid note, or null when the note is refused. */
+export function noteBytes(input: string): number | null {
+  const row = note(input);
+  return row.ok ? row.bytes : null;
+}
+
 /** Filter educational feed items by optional room (client convention). */
 export function filterByRoom(
   items: readonly string[],
@@ -69,6 +93,12 @@ export function actionSketch(): {
     dataHint:
       "ABI for eosio.null may expose no structs — do not invent field names in this lab",
   };
+}
+
+/** True when the sketch still points at eosio.null::nonce and invents no ABI field. */
+export function isNullNonceSketch(): boolean {
+  const row = actionSketch();
+  return row.account === "eosio.null" && row.name === "nonce" && !row.dataHint.includes("{");
 }
 
 export const SAMPLE_NOTES = [
