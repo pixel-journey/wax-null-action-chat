@@ -5,6 +5,8 @@
 
 **One-sentence goal:** Teach a 120-byte one-line note validator and name the action `eosio.null::nonce`, without claiming a chat standard or a known data field.
 
+Thirty emoji fill the `120`-byte cap. Thirty-one do not. Spaces around `120` letters are trimmed before the count. [THIRTY.md](THIRTY.md).
+
 **Real code:** `npm test`. **Does not** sign, broadcast, or invent ABI keys.
 
 The course is [EDUCATION.md](EDUCATION.md) (beginner, intermediate, masterclass).
